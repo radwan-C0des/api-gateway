@@ -1,6 +1,6 @@
 {
   "name": "api-gateway-project",
-  "module": "index.ts",
+  "main": "index.ts",
   "type": "module",
   "private": true,
   "devDependencies": {
@@ -15,7 +15,9 @@
   },
   "scripts": {
     "dev": "bun --watch src/server.ts",
-    "start": "bun src/server.ts",
+    "worker":"bun --watch src/worker.ts",
+    "start:worker": "bun src/worker.ts",
+    "start": "bun src/server.ts", 
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio"
@@ -23,6 +25,7 @@
   "dependencies": {
     "@fastify/jwt": "^10.0.0",
     "bcrypt": "^6.0.0",
+    "bullmq": "^5.71.1",
     "drizzle-orm": "^0.45.1",
     "fastify": "^5.8.2",
     "ioredis": "^5.10.0",
